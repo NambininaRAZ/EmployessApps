@@ -1,5 +1,6 @@
 import { useState } from "react";
 import api from "../api/axios";
+import { toast } from "react-toastify";
 
 interface Props {
   onLogin: (token: string) => void;
@@ -15,8 +16,10 @@ export default function Login({ onLogin }: Props) {
     try {
       const res = await api.post("/login", { email, password });
       onLogin(res.data.token);
+        toast.success("Connecté avec succès !");
     } catch {
-      setError("Invalid credentials");
+      setError("Identifiants invalides !");
+      toast.error("Connection refusé !");
     }
   };
 
@@ -26,7 +29,7 @@ export default function Login({ onLogin }: Props) {
         onSubmit={handleSubmit} 
         className="bg-white p-8 shadow rounded w-96 space-y-4"
       >
-        <h1 className="text-xl font-bold text-center">Login</h1>
+        <h1 className="text-xl font-bold text-center">Authentification</h1>
         {error && <p className="text-red-500">{error}</p>}
         <input
           className="w-full border p-2 rounded"
@@ -43,9 +46,9 @@ export default function Login({ onLogin }: Props) {
         />
         <button 
           type="submit" 
-          className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+          className="w-full bg-teal-600 text-white py-2 rounded hover:bg-teal-700"
         >
-          Login
+          Se connecter
         </button>
       </form>
     </div>
